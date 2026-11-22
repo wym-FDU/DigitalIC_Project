@@ -1,0 +1,8 @@
+dtype=int16
+code=2
+m=16
+n=16
+k=16
+seed=0
+out_bits=32
+dwords=128

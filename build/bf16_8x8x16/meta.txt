@@ -1,0 +1,8 @@
+dtype=bf16
+code=4
+m=8
+n=8
+k=16
+seed=0
+out_bits=16
+dwords=16

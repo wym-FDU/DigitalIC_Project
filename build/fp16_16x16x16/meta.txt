@@ -1,0 +1,8 @@
+dtype=fp16
+code=3
+m=16
+n=16
+k=16
+seed=0
+out_bits=16
+dwords=64

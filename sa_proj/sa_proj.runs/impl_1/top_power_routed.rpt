@@ -1,0 +1,333 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2020.2 (lin64) Build 3064766 Wed Nov 18 09:12:47 MST 2020
+| Date             : Sun Nov 22 15:17:31 2026
+| Host             : cloud-hopfield03.fics.internal running 64-bit CentOS Linux release 7.9.2009 (Core)
+| Command          : report_power -file top_power_routed.rpt -pb top_power_summary_routed.pb -rpx top_power_routed.rpx
+| Design           : top
+| Device           : xc7k410tffg900-2
+| Design State     : routed
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 1.630        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 1.425        |
+| Device Static (W)        | 0.205        |
+| Effective TJA (C/W)      | 1.8          |
+| Max Ambient (C)          | 82.1         |
+| Junction Temperature (C) | 27.9         |
+| Confidence Level         | Low          |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++----------------+-----------+----------+-----------+-----------------+
+| On-Chip        | Power (W) | Used     | Available | Utilization (%) |
++----------------+-----------+----------+-----------+-----------------+
+| Clocks         |     0.201 |        3 |       --- |             --- |
+| Slice Logic    |     0.328 |   271176 |       --- |             --- |
+|   LUT as Logic |     0.313 |   152683 |    254200 |           60.06 |
+|   CARRY4       |     0.010 |     9041 |     63550 |           14.23 |
+|   F7/F8 Muxes  |     0.004 |     9671 |    254200 |            3.80 |
+|   Register     |    <0.001 |    74837 |    508400 |           14.72 |
+|   Others       |     0.000 |      716 |       --- |             --- |
+| Signals        |     0.634 |   230987 |       --- |             --- |
+| Block RAM      |     0.242 |       64 |       795 |            8.05 |
+| I/O            |     0.020 |      270 |       500 |           54.00 |
+| Static Power   |     0.205 |          |           |                 |
+| Total          |     1.630 |          |           |                 |
++----------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint    |       1.000 |     1.495 |       1.392 |      0.103 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.034 |       0.001 |      0.033 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.009 |       0.008 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.022 |       0.017 |      0.005 |       NA    | Unspecified | NA         |
+| MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                                | Action                                                                                                     |
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                                       |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks                 |                                                                                                            |
+| I/O nodes activity          | Low        | More than 75% of inputs are missing user specification | Provide missing input activity with simulation results or by editing the "By Resource Type -> I/Os" view   |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes         | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                           |                                                                                                            |
+|                             |            |                                                        |                                                                                                            |
+| Overall confidence level    | Low        |                                                        |                                                                                                            |
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 1.8                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 3.3                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-------+--------+-----------------+
+| Clock | Domain | Constraint (ns) |
++-------+--------+-----------------+
+| clk   | clk    |            10.0 |
++-------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++---------------------------------------+-----------+
+| Name                                  | Power (W) |
++---------------------------------------+-----------+
+| top                                   |     1.425 |
+|   u_dstore                            |     0.439 |
+|   u_load_a                            |     0.009 |
+|   u_load_b                            |     0.080 |
+|   u_mem_a                             |     0.146 |
+|     g_blk[0].g_col[0].u_ram           |     0.002 |
+|     g_blk[0].g_col[10].u_ram          |     0.002 |
+|     g_blk[0].g_col[11].u_ram          |     0.002 |
+|     g_blk[0].g_col[12].u_ram          |     0.002 |
+|     g_blk[0].g_col[13].u_ram          |     0.002 |
+|     g_blk[0].g_col[14].u_ram          |     0.002 |
+|     g_blk[0].g_col[15].u_ram          |     0.002 |
+|     g_blk[0].g_col[1].u_ram           |     0.002 |
+|     g_blk[0].g_col[2].u_ram           |     0.002 |
+|     g_blk[0].g_col[3].u_ram           |     0.002 |
+|     g_blk[0].g_col[4].u_ram           |     0.002 |
+|     g_blk[0].g_col[5].u_ram           |     0.002 |
+|     g_blk[0].g_col[6].u_ram           |     0.002 |
+|     g_blk[0].g_col[7].u_ram           |     0.002 |
+|     g_blk[0].g_col[8].u_ram           |     0.002 |
+|     g_blk[0].g_col[9].u_ram           |     0.002 |
+|     g_blk[1].g_col[0].u_ram           |     0.002 |
+|     g_blk[1].g_col[10].u_ram          |     0.002 |
+|     g_blk[1].g_col[11].u_ram          |     0.002 |
+|     g_blk[1].g_col[12].u_ram          |     0.002 |
+|     g_blk[1].g_col[13].u_ram          |     0.002 |
+|     g_blk[1].g_col[14].u_ram          |     0.002 |
+|     g_blk[1].g_col[15].u_ram          |     0.002 |
+|     g_blk[1].g_col[1].u_ram           |     0.002 |
+|     g_blk[1].g_col[2].u_ram           |     0.002 |
+|     g_blk[1].g_col[3].u_ram           |     0.002 |
+|     g_blk[1].g_col[4].u_ram           |     0.002 |
+|     g_blk[1].g_col[5].u_ram           |     0.002 |
+|     g_blk[1].g_col[6].u_ram           |     0.002 |
+|     g_blk[1].g_col[7].u_ram           |     0.002 |
+|     g_blk[1].g_col[8].u_ram           |     0.002 |
+|     g_blk[1].g_col[9].u_ram           |     0.002 |
+|     g_blk[2].g_col[0].u_ram           |     0.002 |
+|     g_blk[2].g_col[10].u_ram          |     0.002 |
+|     g_blk[2].g_col[11].u_ram          |     0.002 |
+|     g_blk[2].g_col[12].u_ram          |     0.002 |
+|     g_blk[2].g_col[13].u_ram          |     0.002 |
+|     g_blk[2].g_col[14].u_ram          |     0.002 |
+|     g_blk[2].g_col[15].u_ram          |     0.002 |
+|     g_blk[2].g_col[1].u_ram           |     0.002 |
+|     g_blk[2].g_col[2].u_ram           |     0.002 |
+|     g_blk[2].g_col[3].u_ram           |     0.002 |
+|     g_blk[2].g_col[4].u_ram           |     0.002 |
+|     g_blk[2].g_col[5].u_ram           |     0.002 |
+|     g_blk[2].g_col[6].u_ram           |     0.002 |
+|     g_blk[2].g_col[7].u_ram           |     0.002 |
+|     g_blk[2].g_col[8].u_ram           |     0.002 |
+|     g_blk[2].g_col[9].u_ram           |     0.002 |
+|     g_blk[3].g_col[0].u_ram           |     0.002 |
+|     g_blk[3].g_col[10].u_ram          |     0.002 |
+|     g_blk[3].g_col[11].u_ram          |     0.002 |
+|     g_blk[3].g_col[12].u_ram          |     0.002 |
+|     g_blk[3].g_col[13].u_ram          |     0.002 |
+|     g_blk[3].g_col[14].u_ram          |     0.002 |
+|     g_blk[3].g_col[15].u_ram          |     0.002 |
+|     g_blk[3].g_col[1].u_ram           |     0.002 |
+|     g_blk[3].g_col[2].u_ram           |     0.002 |
+|     g_blk[3].g_col[3].u_ram           |     0.002 |
+|     g_blk[3].g_col[4].u_ram           |     0.002 |
+|     g_blk[3].g_col[5].u_ram           |     0.002 |
+|     g_blk[3].g_col[6].u_ram           |     0.002 |
+|     g_blk[3].g_col[7].u_ram           |     0.002 |
+|     g_blk[3].g_col[8].u_ram           |     0.002 |
+|     g_blk[3].g_col[9].u_ram           |     0.002 |
+|   u_mem_b                             |     0.110 |
+|     g_blk[0].g_col[0].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[0].g_bank[1].u_ram |     0.002 |
+|     g_blk[0].g_col[1].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[1].g_bank[1].u_ram |     0.002 |
+|     g_blk[0].g_col[2].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[2].g_bank[1].u_ram |     0.002 |
+|     g_blk[0].g_col[3].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[3].g_bank[1].u_ram |     0.002 |
+|     g_blk[0].g_col[4].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[4].g_bank[1].u_ram |     0.001 |
+|     g_blk[0].g_col[5].g_bank[0].u_ram |     0.001 |
+|     g_blk[0].g_col[5].g_bank[1].u_ram |     0.002 |
+|     g_blk[0].g_col[6].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[6].g_bank[1].u_ram |     0.001 |
+|     g_blk[0].g_col[7].g_bank[0].u_ram |     0.002 |
+|     g_blk[0].g_col[7].g_bank[1].u_ram |     0.002 |
+|     g_blk[1].g_col[1].g_bank[0].u_ram |     0.002 |
+|     g_blk[1].g_col[3].g_bank[0].u_ram |     0.002 |
+|     g_blk[1].g_col[3].g_bank[1].u_ram |     0.002 |
+|     g_blk[1].g_col[4].g_bank[0].u_ram |     0.002 |
+|     g_blk[1].g_col[4].g_bank[1].u_ram |     0.001 |
+|     g_blk[1].g_col[5].g_bank[0].u_ram |     0.002 |
+|     g_blk[1].g_col[5].g_bank[1].u_ram |     0.002 |
+|     g_blk[1].g_col[6].g_bank[0].u_ram |     0.002 |
+|     g_blk[1].g_col[6].g_bank[1].u_ram |     0.001 |
+|     g_blk[1].g_col[7].g_bank[0].u_ram |     0.002 |
+|     g_blk[1].g_col[7].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[0].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[1].g_bank[0].u_ram |     0.002 |
+|     g_blk[2].g_col[1].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[2].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[3].g_bank[0].u_ram |     0.002 |
+|     g_blk[2].g_col[3].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[4].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[5].g_bank[0].u_ram |     0.002 |
+|     g_blk[2].g_col[6].g_bank[1].u_ram |     0.002 |
+|     g_blk[2].g_col[7].g_bank[0].u_ram |     0.002 |
+|     g_blk[2].g_col[7].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[0].g_bank[0].u_ram |     0.002 |
+|     g_blk[3].g_col[0].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[1].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[2].g_bank[0].u_ram |     0.002 |
+|     g_blk[3].g_col[2].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[3].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[4].g_bank[0].u_ram |     0.002 |
+|     g_blk[3].g_col[4].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[6].g_bank[0].u_ram |     0.002 |
+|     g_blk[3].g_col[6].g_bank[1].u_ram |     0.002 |
+|     g_blk[3].g_col[7].g_bank[1].u_ram |     0.002 |
+|   u_sa                                |     0.560 |
+|     u_array                           |     0.552 |
+|       g_pe_row[0].g_pe[0].u_pe        |     0.012 |
+|       g_pe_row[0].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[0].g_pe[2].u_pe        |     0.009 |
+|       g_pe_row[0].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[0].g_pe[4].u_pe        |     0.009 |
+|       g_pe_row[0].g_pe[5].u_pe        |     0.009 |
+|       g_pe_row[0].g_pe[6].u_pe        |     0.009 |
+|       g_pe_row[0].g_pe[7].u_pe        |     0.009 |
+|       g_pe_row[1].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[1].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[1].g_pe[2].u_pe        |     0.008 |
+|       g_pe_row[1].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[1].g_pe[4].u_pe        |     0.008 |
+|       g_pe_row[1].g_pe[5].u_pe        |     0.008 |
+|       g_pe_row[1].g_pe[6].u_pe        |     0.009 |
+|       g_pe_row[1].g_pe[7].u_pe        |     0.008 |
+|       g_pe_row[2].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[2].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[2].g_pe[2].u_pe        |     0.008 |
+|       g_pe_row[2].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[2].g_pe[4].u_pe        |     0.008 |
+|       g_pe_row[2].g_pe[5].u_pe        |     0.009 |
+|       g_pe_row[2].g_pe[6].u_pe        |     0.008 |
+|       g_pe_row[2].g_pe[7].u_pe        |     0.009 |
+|       g_pe_row[3].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[3].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[3].g_pe[2].u_pe        |     0.008 |
+|       g_pe_row[3].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[3].g_pe[4].u_pe        |     0.009 |
+|       g_pe_row[3].g_pe[5].u_pe        |     0.008 |
+|       g_pe_row[3].g_pe[6].u_pe        |     0.009 |
+|       g_pe_row[3].g_pe[7].u_pe        |     0.008 |
+|       g_pe_row[4].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[4].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[4].g_pe[2].u_pe        |     0.009 |
+|       g_pe_row[4].g_pe[3].u_pe        |     0.008 |
+|       g_pe_row[4].g_pe[4].u_pe        |     0.009 |
+|       g_pe_row[4].g_pe[5].u_pe        |     0.009 |
+|       g_pe_row[4].g_pe[6].u_pe        |     0.009 |
+|       g_pe_row[4].g_pe[7].u_pe        |     0.008 |
+|       g_pe_row[5].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[2].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[4].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[5].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[6].u_pe        |     0.009 |
+|       g_pe_row[5].g_pe[7].u_pe        |     0.009 |
+|       g_pe_row[6].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[6].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[6].g_pe[2].u_pe        |     0.008 |
+|       g_pe_row[6].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[6].g_pe[4].u_pe        |     0.008 |
+|       g_pe_row[6].g_pe[5].u_pe        |     0.009 |
+|       g_pe_row[6].g_pe[6].u_pe        |     0.009 |
+|       g_pe_row[6].g_pe[7].u_pe        |     0.009 |
+|       g_pe_row[7].g_pe[0].u_pe        |     0.009 |
+|       g_pe_row[7].g_pe[1].u_pe        |     0.009 |
+|       g_pe_row[7].g_pe[2].u_pe        |     0.008 |
+|       g_pe_row[7].g_pe[3].u_pe        |     0.009 |
+|       g_pe_row[7].g_pe[4].u_pe        |     0.008 |
+|       g_pe_row[7].g_pe[5].u_pe        |     0.009 |
+|       g_pe_row[7].g_pe[6].u_pe        |     0.008 |
+|       g_pe_row[7].g_pe[7].u_pe        |     0.009 |
++---------------------------------------+-----------+
+
+
